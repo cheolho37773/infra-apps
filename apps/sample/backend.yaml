@@ -3,7 +3,7 @@ backend:
   replicas: 1
   size: s
   env:
-    LOG_LEVEL: info
+    LOG_LEVEL: warn
   image:
     tag: v0.1.0
     digest: sha256:37845e31c8875777e008f04c713ad3b4b118fbda362aaf78eedc0c3fbebcfbed
