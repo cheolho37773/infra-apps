@@ -3,3 +3,6 @@ frontend:
   replicas: 1
   size: xs
   env: {}
+  image:
+    tag: v0.1.0
+    digest: sha256:458808a416e2d92d775b7ccc2d29d5384e4509edfbed79bc0044cc219df26080
