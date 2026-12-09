@@ -4,5 +4,5 @@ frontend:
   size: xs
   env: {}
   image:
-    tag: v0.3.0
-    digest: sha256:68a2a5364126cc15b79b5aade1b2be461565b68d33943fdea2e448ea52db267d
+    tag: v0.5.0
+    digest: sha256:682cc25b8aeb2bb89e825c945ddc42aaac60d5b31964de9dd39648de4e14b147
