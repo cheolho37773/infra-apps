@@ -1,0 +1,5 @@
+# sample frontend 값. image는 태그 배포 때 deploy-bot이 기록 (docs/01 §7)
+frontend:
+  replicas: 1
+  size: xs
+  env: {}

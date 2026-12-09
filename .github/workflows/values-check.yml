@@ -1,0 +1,57 @@
+# 에이전트 값 변경 PR 검사 (docs/01 §7-2). 실수 방지용 (보안 경계 아님)
+name: values-check
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  values-check:
+    name: values-check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cheolho37773/infra
+          path: .infra
+          persist-credentials: false
+          sparse-checkout: |
+            charts
+            tenants
+      - name: helm, yq 설치 (버전·체크섬 고정)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/helm.tgz https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz
+          echo "d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983  /tmp/helm.tgz" | sha256sum -c -
+          tar -xzf /tmp/helm.tgz -C /tmp && sudo install /tmp/linux-amd64/helm /usr/local/bin/helm
+          curl -fsSL -o /tmp/yq https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64
+          echo "129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973  /tmp/yq" | sha256sum -c -
+          sudo install /tmp/yq /usr/local/bin/yq
+      - name: 경로·형식·렌더링 검사
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          # ① 브랜치 이름의 서비스와 변경 경로가 일치
+          SVC=$(printf '%s' "$HEAD_REF" | sed -nE 's#^change/([a-z0-9-]+)/.+#\1#p')
+          [ -n "$SVC" ] || { echo "::error::브랜치 이름은 change/<서비스>/<설명> 형식이어야 함"; exit 1; }
+          CHANGED=$(git diff --name-only "$BASE_SHA"...HEAD)
+          echo "변경 파일:"; echo "$CHANGED"
+          BAD=$(echo "$CHANGED" | grep -vE "^apps/${SVC}/(frontend|backend|app-secret)\.yaml$" || true)
+          [ -z "$BAD" ] || { echo "::error::apps/${SVC}/ 의 값 파일만 바꿀 수 있음: $BAD"; exit 1; }
+          D="apps/${SVC}"
+          A=".infra/tenants/${SVC}/application.yaml"
+          [ -f "$A" ] || { echo "::error::온보딩되지 않은 서비스: ${SVC}"; exit 1; }
+          # ② 파일마다 YAML 문서 1개, platform 키 금지
+          for f in "$D/frontend.yaml" "$D/backend.yaml" "$D/app-secret.yaml"; do
+            [ "$(yq 'document_index' "$f" | sort -u | wc -l)" -eq 1 ] || { echo "::error::$f: YAML 문서는 1개만"; exit 1; }
+            [ "$(yq 'has("platform")' "$f")" = "false" ] || { echo "::error::$f: platform 키는 관리자 전용"; exit 1; }
+          done
+          # ③ ArgoCD와 같은 순서: 값 파일 → 관리자 고정값(valuesObject) 마지막 → schema 검증 + 렌더링
+          yq '.spec.sources[0].helm.valuesObject' "$A" > /tmp/admin-values.yaml
+          helm template "$SVC" .infra/charts/service \
+            -f "$D/frontend.yaml" -f "$D/backend.yaml" -f "$D/app-secret.yaml" -f /tmp/admin-values.yaml > /tmp/rendered.yaml
+          echo "렌더링 성공: $(grep -c '^kind:' /tmp/rendered.yaml)개 리소스"
