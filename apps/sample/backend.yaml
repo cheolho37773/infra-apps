@@ -5,5 +5,5 @@ backend:
   env:
     LOG_LEVEL: debug
   image:
-    tag: v0.1.0
-    digest: sha256:37845e31c8875777e008f04c713ad3b4b118fbda362aaf78eedc0c3fbebcfbed
+    tag: v0.2.0
+    digest: sha256:3958603c6c75498fd6cc779659b866b067f4087e13a8afcd38c759ca89f64f2f
