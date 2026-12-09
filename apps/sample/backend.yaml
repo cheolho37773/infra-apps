@@ -1,6 +1,6 @@
 # sample backend 값. image는 태그 배포 때 deploy-bot이 기록 (docs/01 §7)
 backend:
-  replicas: 1
+  replicas: 9
   size: s
   env:
     LOG_LEVEL: info
