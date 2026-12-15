@@ -1,6 +1,16 @@
 # jblog backend 값. image는 태그 배포 때 deploy-bot이 기록 (docs/06 §2-2)
-# P3b: tenants/jblog 없음 → Application 없음 → 배포 안 됨. env는 P4 온보딩 때 추가
+# env·size는 관리자 온보딩(docs/06 §4, docs/06-2 S5)
 backend:
   image:
     tag: v0.0.10
     digest: sha256:e6e611a21830cadef4fa52e66a2c1bd04cc1340a36cd184dc55ef0cef5aca636
+  replicas: 1
+  size: s
+  env:
+    NODE_ENV: production
+    API_PORT: "8080"
+    GITHUB_CALLBACK_URL: https://jblog.jsnspace.com/api/auth/github/callback
+    ADMIN_GITHUB_ID: "351264053"
+    MEDIA_STORAGE: s3
+    PUBLIC_UPLOAD_BASE_URL: /uploads
+    WEB_REVALIDATE_URL: http://jblog-frontend:8080/internal/revalidate
