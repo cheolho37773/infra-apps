@@ -2,5 +2,5 @@
 # P3b: tenants/jblog 없음 → Application 없음 → 배포 안 됨. env는 P4 온보딩 때 추가
 backend:
   image:
-    tag: v0.0.7
-    digest: sha256:633120b5e21953f65d1cbc48a54fffedb13153ffde36229aab71dd6aca1212e0
+    tag: v0.0.10
+    digest: sha256:e6e611a21830cadef4fa52e66a2c1bd04cc1340a36cd184dc55ef0cef5aca636
