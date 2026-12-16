@@ -10,3 +10,4 @@ frontend:
     API_INTERNAL_URL: http://jblog-backend:8080
     NEXT_PUBLIC_SITE_URL: https://jblog.jsnspace.com
     HOSTNAME: 0.0.0.0
+    P4_TJ1_ROLL: p4-202612161047
