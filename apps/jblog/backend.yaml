@@ -14,3 +14,4 @@ backend:
     MEDIA_STORAGE: s3
     PUBLIC_UPLOAD_BASE_URL: /uploads
     WEB_REVALIDATE_URL: http://jblog-frontend:8080/internal/revalidate
+    P4_TM10: "1"
