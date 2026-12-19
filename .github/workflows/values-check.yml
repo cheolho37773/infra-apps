@@ -35,6 +35,11 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
+          # ⓪ 문서만 바뀐 PR(루트 README.md만)은 값 검사 대상 아님 → 통과. 다른 파일이 하나라도 섞이면 아래 검사 그대로
+          ALL=$(git diff --name-only "$BASE_SHA"...HEAD)
+          if [ -n "$ALL" ] && [ -z "$(echo "$ALL" | grep -vxF 'README.md' || true)" ]; then
+            echo "문서만 변경(README.md): 값 검사 생략"; exit 0
+          fi
           # ① 브랜치 이름의 서비스와 변경 경로가 일치
           SVC=$(printf '%s' "$HEAD_REF" | sed -nE 's#^change/([a-z0-9-]+)/.+#\1#p')
           [ -n "$SVC" ] || { echo "::error::브랜치 이름은 change/<서비스>/<설명> 형식이어야 함"; exit 1; }
