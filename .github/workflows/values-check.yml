@@ -35,15 +35,16 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          # ⓪ 문서만 바뀐 PR(루트 README.md만)은 값 검사 대상 아님 → 통과. 다른 파일이 하나라도 섞이면 아래 검사 그대로
-          ALL=$(git diff --name-only "$BASE_SHA"...HEAD)
-          if [ -n "$ALL" ] && [ -z "$(echo "$ALL" | grep -vxF 'README.md' || true)" ]; then
+          # ⓪ 루트 README.md의 수정(M)·추가(A)만 있는 PR은 값 검사 대상 아님 → 통과.
+          #    이름 변경은 삭제+추가로 풀어서(--no-renames) 원본 경로도 판정. 다른 파일·삭제가 섞이면 아래 검사 그대로
+          ALL=$(git diff --no-renames --name-status "$BASE_SHA"...HEAD)
+          if [ -n "$ALL" ] && [ -z "$(printf '%s\n' "$ALL" | grep -vxE '[MA]'$'\t''README\.md' || true)" ]; then
             echo "문서만 변경(README.md): 값 검사 생략"; exit 0
           fi
           # ① 브랜치 이름의 서비스와 변경 경로가 일치
           SVC=$(printf '%s' "$HEAD_REF" | sed -nE 's#^change/([a-z0-9-]+)/.+#\1#p')
           [ -n "$SVC" ] || { echo "::error::브랜치 이름은 change/<서비스>/<설명> 형식이어야 함"; exit 1; }
-          CHANGED=$(git diff --name-only "$BASE_SHA"...HEAD)
+          CHANGED=$(git diff --no-renames --name-only "$BASE_SHA"...HEAD)
           echo "변경 파일:"; echo "$CHANGED"
           BAD=$(echo "$CHANGED" | grep -vE "^apps/${SVC}/(frontend|backend|app-secret)\.yaml$" || true)
           [ -z "$BAD" ] || { echo "::error::apps/${SVC}/ 의 값 파일만 바꿀 수 있음: $BAD"; exit 1; }

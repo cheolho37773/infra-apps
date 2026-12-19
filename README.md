@@ -1,6 +1,6 @@
 # infra-apps
 
-u-server에서 실행되는 서비스들의 **배포 값 저장소**입니다.
+개인 홈 서버(k3s)에서 실행되는 서비스들의 **배포 값 저장소**입니다.
 이미지 버전(tag + digest), 레플리카 수, 환경변수, 봉인된 비밀값이 여기에 있고, **ArgoCD가 이 저장소의 `main`을 감시해 바뀐 값을 자동으로 배포**합니다.
 
 > 공개 저장소입니다. 평문 비밀값과 `.env`는 절대 커밋하지 않습니다. 비밀값은 Sealed Secrets로 암호화한 암호문만 둡니다.
@@ -15,6 +15,7 @@ flowchart LR
   infra[infra<br/>Helm 차트 · 관리자 고정값] --> argo[ArgoCD]
   apps --> argo
   argo -->|Helm 렌더링 · 동기화| k3s[(k3s 클러스터)]
+  k3s -.이미지 pull.-> reg
 ```
 
 - **차트와 허용 키**는 [infra](https://github.com/cheolho37773/infra) 저장소의 `charts/service`(`values.schema.json`)가 정합니다.
@@ -41,8 +42,12 @@ flowchart LR
 
 ## PR 검사 (`values-check`)
 
+값 파일을 바꾸는 PR은 아래 세 가지를 모두 통과해야 머지됩니다.
+
 1. 브랜치 이름이 `change/<svc>/<설명>` 형식이고, **그 서비스의 값 파일만** 바뀌었는지
 2. 파일마다 YAML 문서 1개, 관리자 전용 키(`platform`) 없음
 3. ArgoCD와 같은 순서(값 파일 → 관리자 고정값)로 차트 schema 검증과 Helm 렌더링 성공
 
-머지 후 ArgoCD가 약 3분 안에 변경을 감지해 배포하고, 결과는 관리자에게 메일로 전달됩니다.
+**예외**: 루트 `README.md`의 수정·추가**만** 있는 PR은 값 검사를 생략합니다. README 삭제·이름 변경이 있거나 다른 파일이 하나라도 섞이면 위 검사를 그대로 거칩니다.
+
+머지 후 ArgoCD가 주기적으로 변경을 감지해 자동 반영하고, 결과는 관리자에게 메일로 전달됩니다.
