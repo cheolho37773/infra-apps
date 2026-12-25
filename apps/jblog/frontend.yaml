@@ -2,8 +2,8 @@
 # env·size는 관리자 온보딩(docs/06 §4, docs/06-2 S5). HOSTNAME=0.0.0.0: Next standalone이 HOSTNAME(k8s=파드 이름)으로 바인드하므로 모든 주소로 받게 함
 frontend:
   image:
-    tag: v0.1.8
-    digest: sha256:a359a1429dad56c8b2b32bff8eb468897b6108e20897963a6dc44860a22a0086
+    tag: v0.1.9
+    digest: sha256:92441d90d4c7e80d85c1db767b883461f3f9b0ad7eaa36e27abee218fe71e0e0
   replicas: 1
   size: m
   env:
