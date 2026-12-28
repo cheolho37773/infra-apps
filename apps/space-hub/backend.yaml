@@ -1,0 +1,8 @@
+# space-hub backend 값. image는 태그 배포 때 deploy-bot이 기록 (infra docs/06 §2-2)
+# env·size는 관리자 온보딩(infra docs/06-7 S5). replicas는 관리자 고정값(1, tenants application valuesObject)이라 넣지 않음
+# 쓰지 않는 변수는 빈 값으로도 넣지 않는다(앱이 기동 거부). 불 값은 소문자 문자열
+backend:
+  size: m                       # 사진 재인코딩 메모리 실측 전 (D8)
+  env:
+    GOOGLE_OAUTH_ENABLED: "false"   # P7a 비공개 단계: 끔
+    SLACK_ENABLED: "false"

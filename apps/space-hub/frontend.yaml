@@ -1,0 +1,5 @@
+# space-hub frontend 값. image는 태그 배포 때 deploy-bot이 기록 (infra docs/06 §2-2)
+# 정적 SPA(nginx-unprivileged 8080): env·비밀값 없음 (infra docs/06-7 S5)
+frontend:
+  replicas: 1
+  size: xs
