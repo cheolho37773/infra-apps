@@ -2,7 +2,10 @@
 # env·size는 관리자 온보딩(infra docs/06-7 S5). replicas는 관리자 고정값(1, tenants application valuesObject)이라 넣지 않음
 # 쓰지 않는 변수는 빈 값으로도 넣지 않는다(앱이 기동 거부). 불 값은 소문자 문자열
 backend:
-  size: m                       # 사진 재인코딩 메모리 실측 전 (D8)
+  size: m # 사진 재인코딩 메모리 실측 전 (D8)
   env:
-    GOOGLE_OAUTH_ENABLED: "false"   # P7a 비공개 단계: 끔
+    GOOGLE_OAUTH_ENABLED: "false" # P7a 비공개 단계: 끔
     SLACK_ENABLED: "false"
+  image:
+    tag: v0.1.0
+    digest: sha256:a242335269b16b8dd3b5b44fc6aa24c7061f3f252132a181fe247a8ac5a6ca20
