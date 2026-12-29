@@ -6,6 +6,7 @@ backend:
   env:
     GOOGLE_OAUTH_ENABLED: "false" # P7a 비공개 단계: 끔
     SLACK_ENABLED: "false"
+    P7_MIGRATION_RERUN: "1"
   image:
     tag: v0.1.0
     digest: sha256:a242335269b16b8dd3b5b44fc6aa24c7061f3f252132a181fe247a8ac5a6ca20
