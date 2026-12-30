@@ -1,0 +1,4 @@
+# space-hub-demo backend 값. image는 태그 배포 때 deploy-bot이 기록 (infra docs/06 §2-2)
+# env·replicas는 관리자 고정값(infra tenants application valuesObject)이라 넣지 않음 (infra docs/06-8 §3-3)
+backend:
+  size: s
