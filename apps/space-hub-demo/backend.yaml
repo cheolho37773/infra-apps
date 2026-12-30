@@ -2,3 +2,6 @@
 # env·replicas는 관리자 고정값(infra tenants application valuesObject)이라 넣지 않음 (infra docs/06-8 §3-3)
 backend:
   size: s
+  image:
+    tag: v0.2.0
+    digest: sha256:0d5b05607cc676271d6cc63c308dce058b7dda0bb8de2ebad19346efd5d92108
