@@ -1,0 +1,5 @@
+# space-hub-demo frontend 값. image는 태그 배포 때 deploy-bot이 기록 (infra docs/06 §2-2)
+# 정적 SPA: env·비밀값 없음. space-hub와 같은 이미지 (infra docs/06-8)
+frontend:
+  replicas: 1
+  size: xs
