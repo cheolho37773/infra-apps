@@ -3,5 +3,5 @@
 backend:
   size: s
   image:
-    tag: v0.2.1
-    digest: sha256:042e37ea7ac5884952dcf2e80756ff42e55eada9551739abebb75a2992b5f48e
+    tag: v0.2.2
+    digest: sha256:de7a5e4ba5d2440a947c2f56c420f9afc635a4d773615a5a8bfe48a2defe743c
