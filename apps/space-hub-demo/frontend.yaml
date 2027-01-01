@@ -4,5 +4,5 @@ frontend:
   replicas: 1
   size: xs
   image:
-    tag: v0.3.0
-    digest: sha256:3f982ad7002741ef3a4d8cc2e2013bf07429e8f2e118a758619056c4e16ca28a
+    tag: v0.3.1
+    digest: sha256:6e6a23608ce96c18450567c524803ffa66e42d84276b2bba7de249d227dd595a
