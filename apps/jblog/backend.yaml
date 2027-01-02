@@ -2,8 +2,8 @@
 # env·size는 관리자 온보딩(docs/06 §4, docs/06-2 S5)
 backend:
   image:
-    tag: v0.2.1
-    digest: sha256:56cbd44fbf39f598287931939dee35bfb37616f9e66d47a4b73c13251b15b4f9
+    tag: v0.3.0
+    digest: sha256:dd5c736da2f3458a7c79ef89369c845d757174aa491ec9e7a86f505cdf89630a
   replicas: 1
   size: s
   env:
